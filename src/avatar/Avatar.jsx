@@ -19,7 +19,7 @@ export default function Avatar({ mouthOpen }) {
       <div
         style={{
           position: "absolute",
-          bottom: 60, // 🔴 ρύθμισέ το
+          bottom: 56, // 🔴 ρύθμισέ το
           left: "50%",
           transform: "translateX(-50%)",
         }}

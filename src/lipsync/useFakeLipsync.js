@@ -12,12 +12,13 @@ export function useFakeLipsync(getTimeData, options = {}) {
   const rafRef = useRef(null);
 
   useEffect(() => {
-    if (!getTimeData) return;
+    let running = true;
 
     const loop = () => {
-      const data = getTimeData();
+      if (!running) return;
+
+      const data = getTimeData?.();
       if (data) {
-        // RMS calculation
         let sum = 0;
         for (let i = 0; i < data.length; i++) {
           const v = (data[i] - 128) / 128;
@@ -25,11 +26,9 @@ export function useFakeLipsync(getTimeData, options = {}) {
         }
         const rms = Math.sqrt(sum / data.length);
 
-        // Threshold + amplification
         let target = (rms - silenceThreshold) * gain;
         target = Math.max(0, Math.min(1, target));
 
-        // Smoothing
         const smooth =
           prevRef.current * smoothing + target * (1 - smoothing);
 
@@ -42,8 +41,11 @@ export function useFakeLipsync(getTimeData, options = {}) {
 
     loop();
 
-    return () => cancelAnimationFrame(rafRef.current);
-  }, [getTimeData, silenceThreshold, gain, smoothing]);
+    return () => {
+      running = false;
+      cancelAnimationFrame(rafRef.current);
+    };
+  }, []); // 🔴 ΚΕΝΟ dependency array
 
   return openAmount;
 }

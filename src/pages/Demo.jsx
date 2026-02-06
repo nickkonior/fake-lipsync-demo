@@ -9,7 +9,7 @@ export default function Demo() {
   // Audio layer
   const { getTimeData } = useAudioAnalyser(audioRef);
 
-  // Fake lipsync layer
+  // Fake lipsync layer (0..1)
   const mouthOpen = useFakeLipsync(getTimeData, {
     silenceThreshold: 0.04,
     gain: 6,
@@ -21,43 +21,57 @@ export default function Demo() {
   };
 
   return (
-    <div style={{ padding: 32, fontFamily: "sans-serif" }}>
-      <h1>Fake Lipsync Demo</h1>
+    <div
+      style={{
+        padding: 32,
+        fontFamily: "sans-serif",
+        display: "grid",
+        gridTemplateColumns: "300px 1fr",
+        gap: 40,
+        minHeight: "100vh",
+        boxSizing: "border-box",
+      }}
+    >
+      {/* LEFT PANEL */}
+      <div>
+        <h1>Fake Lipsync Demo</h1>
 
-      <audio
-        ref={audioRef}
-        src="/audio/speech.wav"
-        preload="auto"
-      />
+        <audio
+          ref={audioRef}
+          src="/audio/speech.wav"
+          preload="auto"
+        />
 
-      <button onClick={play}>▶️ Play Audio</button>
+        <button
+          onClick={play}
+          style={{
+            padding: "8px 16px",
+            fontSize: 14,
+            cursor: "pointer",
+          }}
+        >
+          ▶️ Play Audio
+        </button>
 
-      <div style={{ marginTop: 20 }}>
-        <strong>mouthOpen:</strong> {mouthOpen.toFixed(2)}
+        <div style={{ marginTop: 20 }}>
+          <strong>mouthOpen:</strong>{" "}
+          {mouthOpen.toFixed(2)}
+        </div>
       </div>
 
-      {/* Visual test */}
+      {/* AVATAR STAGE */}
       <div
         style={{
-          marginTop: 30,
-          width: 220,
-          height: 220,
-          background: "#eee",
+          width: "100%",
+          height: 420,
           display: "flex",
-          alignItems: "flex-end",
+          alignItems: "center",
           justifyContent: "center",
+          background: "#f5f5f5",
           borderRadius: 16,
         }}
       >
-        <div
-          style={{
-            width: 90,
-            height: 10 + mouthOpen * 90,
-            background: "#111",
-            borderRadius: 999,
-            transition: "height 0.05s linear",
-          }}
-        />
+        <Avatar mouthOpen={mouthOpen} />
       </div>
     </div>
   );
